@@ -1,0 +1,190 @@
+{
+  "name": "Past Light — AI & Cloud Live Outage & Failover Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "pl-outage-schedule",
+      "name": "Every 15m Outage Poll",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/zhengheee~ai-cloud-outage-diff/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"activeOnly\": true,\n  \"minSeverity\": \"minor\",\n  \"includeRecentIncidents\": true,\n  \"incidentLookbackDays\": 7,\n  \"maxItems\": 50\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "pl-outage-apify",
+      "name": "Run Apify AI & Cloud Outage Diff",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "provider-not-operational",
+              "leftValue": "={{ $json.is_operational }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "pl-outage-if",
+      "name": "Active Outage or Degradation?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const r = $json;\nconst sev = String(r.severity || 'minor').toUpperCase();\nconst comps = Array.isArray(r.degraded_components) && r.degraded_components.length > 0 ? r.degraded_components.slice(0, 5).join('; ') : 'n/a';\nconst latestUpdate = Array.isArray(r.latest_incident_timeline) && r.latest_incident_timeline.length > 0 ? r.latest_incident_timeline[0] : 'n/a';\nconst lines = [\n  `[${r.routing_action || 'DEGRADE_OR_WATCH'}] [${sev}] ${r.provider_name || r.provider_slug} (Health: ${r.health_score ?? 'n/a'}/100)`,\n  `Status: ${r.status_description || ''} | Active Incidents: ${r.active_incidents_count ?? 0} | Category: ${r.category || ''}`,\n  `Affected Components: ${comps}`,\n  `Incident: ${r.latest_incident_name || 'n/a'} (${r.latest_incident_status || 'n/a'})`,\n  `Latest Update: ${latestUpdate}`,\n  `SHA-256: ${r.snapshot_sha256 || ''}`,\n  `Page: ${r.latest_incident_url || r.status_page_url || ''}`\n];\nreturn {\n  json: {\n    provider_slug: r.provider_slug,\n    provider_name: r.provider_name,\n    category: r.category,\n    severity: r.severity,\n    routing_action: r.routing_action,\n    failover_recommended: Boolean(r.failover_recommended),\n    health_score: r.health_score,\n    active_incidents_count: r.active_incidents_count,\n    degraded_components: r.degraded_components || [],\n    latest_incident_name: r.latest_incident_name,\n    latest_incident_status: r.latest_incident_status,\n    latest_incident_url: r.latest_incident_url,\n    status_page_url: r.status_page_url,\n    snapshot_sha256: r.snapshot_sha256,\n    alert_text: lines.join('\\n')\n  }\n};"
+      },
+      "id": "pl-outage-format",
+      "name": "Format Outage & Failover Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.alert_text, provider_slug: $json.provider_slug, provider_name: $json.provider_name, category: $json.category, severity: $json.severity, routing_action: $json.routing_action, failover_recommended: $json.failover_recommended, health_score: $json.health_score, active_incidents_count: $json.active_incidents_count, degraded_components: $json.degraded_components, latest_incident_name: $json.latest_incident_name, latest_incident_status: $json.latest_incident_status, latest_incident_url: $json.latest_incident_url, status_page_url: $json.status_page_url, snapshot_sha256: $json.snapshot_sha256 }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "pl-outage-webhook",
+      "name": "Push Slack / PagerDuty Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15m Outage Poll": {
+      "main": [
+        [
+          {
+            "node": "Run Apify AI & Cloud Outage Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify AI & Cloud Outage Diff": {
+      "main": [
+        [
+          {
+            "node": "Active Outage or Degradation?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Active Outage or Degradation?": {
+      "main": [
+        [
+          {
+            "node": "Format Outage & Failover Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Outage & Failover Alert": {
+      "main": [
+        [
+          {
+            "node": "Push Slack / PagerDuty Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

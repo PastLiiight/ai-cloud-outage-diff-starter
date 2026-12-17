@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+OUTAGE_BRIEF.md
+*.tmp

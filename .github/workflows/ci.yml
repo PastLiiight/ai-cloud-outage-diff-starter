@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python scripts
+        run: python -m py_compile fetch_outages.py update_index.py
+      - name: Check CLI help
+        run: |
+          python fetch_outages.py --help
+          python update_index.py --help
+      - name: Validate n8n workflow JSON and zero comments
+        run: |
+          python - <<'PY'
+          import ast
+          import json
+          import tokenize
+
+          for py_name in ("fetch_outages.py", "update_index.py"):
+              with open(py_name, "rb") as fh:
+                  for tok in tokenize.tokenize(fh.readline):
+                      assert tok.type != tokenize.COMMENT, f"Comment in {py_name}:{tok.start[0]}"
+              tree = ast.parse(open(py_name, encoding="utf-8").read())
+              for node in ast.walk(tree):
+                  if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                      assert ast.get_docstring(node) is None
+
+          with open("n8n-ai-cloud-outage-alert.json", encoding="utf-8") as fh:
+              data = json.load(fh)
+          nodes = data.get("nodes")
+          assert isinstance(nodes, list) and len(nodes) == 5
+          assert isinstance(data.get("connections"), dict)
+          raw = json.dumps(data)
+          assert "zhengheee~ai-cloud-outage-diff/run-sync-get-dataset-items" in raw
+          code_nodes = [n for n in nodes if n.get("type") == "n8n-nodes-base.code"]
+          assert len(code_nodes) == 1
+          js_code = code_nodes[0]["parameters"]["jsCode"]
+          assert "/*" not in js_code and "*/" not in js_code
+          for line in js_code.splitlines():
+              assert not line.lstrip().startswith("//")
+          PY
+      - name: Verify CLI module imports and negative filter
+        run: |
+          python - <<'PY'
+          import importlib
+          import json
+          import subprocess
+          import sys
+
+          mod = importlib.import_module("fetch_outages")
+          assert len(mod.BUILTIN_PROVIDERS) >= 35
+          upd = importlib.import_module("update_index")
+          assert callable(getattr(upd, "main", None))
+          proc = subprocess.run(
+              [sys.executable, "fetch_outages.py", "--providers", "zzz_nonexistent_999", "--json"],
+              capture_output=True,
+              text=True,
+          )
+          assert proc.returncode == 0
+          assert json.loads(proc.stdout) == []
+          PY

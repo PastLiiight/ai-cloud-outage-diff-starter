@@ -1,0 +1,35 @@
+name: Daily AI & Cloud Status Snapshot
+
+on:
+  schedule:
+    - cron: "15 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ai-cloud-status-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh LIVE-CLOUD-STATUS.md
+        run: python -B update_index.py --output LIVE-CLOUD-STATUS.md
+      - name: Commit snapshot changes if modified
+        run: |
+          git config user.name "PastLiiight"
+          git config user.email "249278322+PastLiiight@users.noreply.github.com"
+          if [ -n "$(git status --porcelain LIVE-CLOUD-STATUS.md)" ]; then
+            git add LIVE-CLOUD-STATUS.md
+            git commit -m "chore: update LIVE-CLOUD-STATUS.md"
+            git push origin HEAD:main
+          else
+            echo "No cloud status snapshot changes detected."
+          fi
