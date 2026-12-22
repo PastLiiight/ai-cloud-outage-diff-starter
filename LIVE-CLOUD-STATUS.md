@@ -2,8 +2,8 @@
 
 Auto-updated daily snapshot monitoring **39 official Atlassian Statuspage v2 JSON APIs** across AI LLM providers, cloud infrastructure, developer tools, and mission-critical SaaS platforms.
 
-- **Monitored Live Providers:** `39` (`AI API/Infra`: `9`, `Active Outages / Degraded`: `8`, `Failover Recommended`: `4`)
-- **Latest Incident Activity (UTC):** `2026-12-21T06:14:42Z` (Lookback window: `7d`)
+- **Monitored Live Providers:** `39` (`AI API/Infra`: `9`, `Active Outages / Degraded`: `7`, `Failover Recommended`: `4`)
+- **Latest Incident Activity (UTC):** `2026-12-22T06:18:38Z` (Lookback window: `7d`)
 - **Hosted Apify Actor (128 MB, Zero Proxy Cost, MCP & n8n Failover Ready):** [apify.com/zhengheee/ai-cloud-outage-diff](https://apify.com/zhengheee/ai-cloud-outage-diff)
 - **Managed Enterprise SLA Dashboards & Private Failover Webhooks:** [pastlight.dev](https://pastlight.dev/)
 
@@ -11,32 +11,31 @@ Auto-updated daily snapshot monitoring **39 official Atlassian Statuspage v2 JSO
 
 | Provider | Category | Severity | Routing Action | Health | Active | 7d Inc. | Affected / Latest Incident | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Zapier](https://status.zapier.com/) | `automation` | **MAJOR** | `FAILOVER_NOW` | `35` | `1` | `3` | Polling Triggers (partial_outage) | `72b7106af2be` |
+| [Confluent Cloud](https://status.confluent.cloud) | `cloud_infra` | **MAJOR** | `FAILOVER_NOW` | `35` | `1` | `2` | Confluent Cloud (partial_outage) | `e74890df05dc` |
 | [Docker](https://www.dockerstatus.com/) | `devtools` | **MAJOR** | `FAILOVER_NOW` | `35` | `1` | `1` | Docker Sandboxes (partial_outage) | `abecd23a4e83` |
 | [Deepgram](https://status.deepgram.com) | `ai_api` | **MAJOR** | `FAILOVER_NOW` | `35` | `1` | `0` | Voice Agent API: Downstream Providers (pa… | `1212146c2ffc` |
-| [MongoDB Atlas](https://status.mongodb.com) | `cloud_infra` | **MAJOR** | `FAILOVER_NOW` | `35` | `1` | `1` | [Impaired Cluster operations in AWS me-central-1…](https://stspg.io/jwd31x8yx3q5) | `8e988a8abc5e` |
-| [Twilio](https://status.twilio.com) | `saas` | **MINOR** | `DEGRADE_OR_WATCH` | `60` | `3` | `34` | Mailsend: Comms API (degraded_performance… | `062639133394` |
-| [Cloudflare](https://www.cloudflarestatus.com) | `cloud_infra` | **MINOR** | `DEGRADE_OR_WATCH` | `65` | `2` | `12` | Albuquerque, United States - (ABQ) (parti… | `cfa50c3a3109` |
-| [Anthropic Claude](https://status.claude.com) | `ai_api` | **MINOR** | `DEGRADE_OR_WATCH` | `75` | `1` | `2` | claude.ai (degraded_performance) | `c32ea929895c` |
+| [MongoDB Atlas](https://status.mongodb.com) | `cloud_infra` | **MAJOR** | `FAILOVER_NOW` | `35` | `1` | `0` | [Impaired Cluster operations in AWS me-central-1…](https://stspg.io/jwd31x8yx3q5) | `8e988a8abc5e` |
+| [Cloudflare](https://www.cloudflarestatus.com) | `cloud_infra` | **MINOR** | `DEGRADE_OR_WATCH` | `65` | `2` | `13` | Albuquerque, United States - (ABQ) (parti… | `06272240f868` |
+| [Twilio](https://status.twilio.com) | `saas` | **MINOR** | `DEGRADE_OR_WATCH` | `65` | `2` | `30` | Mailsend: Comms API (degraded_performance… | `20c3353d1a39` |
 | [HashiCorp Cloud](https://status.hashicorp.com/) | `cloud_infra` | **MINOR** | `DEGRADE_OR_WATCH` | `75` | `1` | `5` | [We are providing an update on the HCP Terraform…](https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A) | `e9d12754459c` |
-| [OpenAI](https://status.openai.com/) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `12` | [Elevated errors and latency across several APIs](https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ) | `f7abad8bbbc4` |
-| [GitHub](https://www.githubstatus.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `7` | [Incident with GitHub services](https://stspg.io/jt93n27lr5hb) | `862f61fa7517` |
-| [Supabase](https://status.supabase.com/) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `5` | [Intermittent 526 errors when connecting to proj…](https://status.supabase.com/incidents/01MA2MY02WW2GZ7M24PQFCYJSC) | `cc43d4c9f5e7` |
+| [OpenAI](https://status.openai.com/) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `9` | [Elevated errors and latency across several APIs](https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ) | `f7abad8bbbc4` |
+| [Supabase](https://status.supabase.com/) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `6` | [Project restarts due to backend disk updates](https://status.supabase.com/incidents/01MAE65WTDXSWXZQQA46GAQ68N) | `bc7b9e3eed69` |
+| [GitHub](https://www.githubstatus.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `5` | [Incident with GitHub services](https://stspg.io/jt93n27lr5hb) | `862f61fa7517` |
+| [Resend](https://resend-status.com/) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `5` | [Degraded usage reporting](https://resend-status.com/incidents/01MACJSCDN0TX7QQ901MCTQS9K) | `6170a763cd34` |
+| [Vercel](https://www.vercel-status.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `4` | [Elevated latency and errors in the Blob API in…](https://stspg.io/dgfx36qnw3x5) | `eab9e8c5f43b` |
 | [Postman](https://status.postman.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `3` | [Flows cloud runs are unavailable](https://stspg.io/nlcx8jhhzxy3) | `cd17296390dc` |
-| [Resend](https://resend-status.com/) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `3` | [Degraded inbound emails](https://resend-status.com/incidents/01MA02C2DYDDDJFE2X9F2BHQK1) | `1e233c5d4c40` |
-| [Vercel](https://www.vercel-status.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `3` | [Elevated CDN request and function errors](https://stspg.io/hpyv3rdptmv5) | `6256abc68a2a` |
-| [Mistral AI](https://status.mistral.ai) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `2` | [Vibe Work & Vibe Code Experiencing Service Degr…](https://status.mistral.ai/incidents/75c1fa86-4ae2-41f6-9f69-8b4e3a5520fd) | `a43da8555a9f` |
-| [Notion](https://www.notion-status.com/) | `saas` | **NONE** | `USE_PRIMARY` | `100` | `0` | `2` | [Issues loading images and files](https://www.notion-status.com/incidents/01MA3D6KH49ZJT5CZTVWVC1FZ0) | `69461d47ed57` |
-| [Pinecone](https://status.pinecone.io) | `ai_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `2` | [5xx errors on some describe and list index oper…](https://stspg.io/vpgc6swgxzqd) | `254352abf7be` |
+| [Zapier](https://status.zapier.com/) | `automation` | **NONE** | `USE_PRIMARY` | `100` | `0` | `3` | [Errors and Delays with Wufoo-Triggered Zaps](https://status.zapier.com/incidents/01MAAEJ0RMQAJDRPZ0AFY34MZH) | `17337bffc982` |
+| [Anthropic Claude](https://status.claude.com) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `2` | [Some users unable to sign in with Apple on the…](https://stspg.io/l42xrw8rf59h) | `cbc593fb2e47` |
 | [Render](https://status.render.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `2` | [Issues affecting service availability in Oregon](https://stspg.io/6g8tqzry44js) | `dda92f1662ae` |
-| [CircleCI](https://status.circleci.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Error creating pipelines due to bad deployment](https://stspg.io/x8vsfg507467) | `8d19b7d1f956` |
-| [Confluent Cloud](https://status.confluent.cloud) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Partial data unavailability on Confluent Cloud…](https://stspg.io/zp8q75bnkphd) | `2de34b5c70bb` |
 | [Dropbox](https://status.dropbox.com) | `saas` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Dropbox Chat is not working as expected for som…](https://stspg.io/cwqhlcdx6zyx) | `e9ea57abb2c3` |
 | [Linear](https://linearstatus.com/) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Delayed updates in the EU region](https://linearstatus.com/incidents/01MA2ABMKA7B1STAW0MFCEFSNR) | `6dcfdec8c6ad` |
-| [Perplexity](https://status.perplexity.com/) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Third-party Computer connectors unavailable](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE) | `123b664a5106` |
+| [Notion](https://www.notion-status.com/) | `saas` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Issues loading images and files](https://www.notion-status.com/incidents/01MA3D6KH49ZJT5CZTVWVC1FZ0) | `69461d47ed57` |
+| [Pinecone](https://status.pinecone.io) | `ai_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [5xx errors on some describe and list index oper…](https://stspg.io/vpgc6swgxzqd) | `254352abf7be` |
 | [Sentry](https://status.sentry.io) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [Error event processing is delayed](https://stspg.io/6f2l4hk7s56j) | `534dd257b97c` |
+| [Snowflake](https://status.snowflake.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `1` | [INC20000401](https://stspg.io/zwsswrpn2m61) | `e13d557c060e` |
 | [Atlassian](https://status.atlassian.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Issues with 403 user authentication errors acro…](https://stspg.io/d9vzr30gswqr) | `1a9b8a97e780` |
 | [Bitbucket](https://bitbucket.status.atlassian.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Teams and users fields not populating for Bitbu…](https://stspg.io/fxrp1228cjh4) | `5eeb376c6793` |
+| [CircleCI](https://status.circleci.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Error creating pipelines due to bad deployment](https://stspg.io/x8vsfg507467) | `8d19b7d1f956` |
 | [Cohere](https://status.cohere.com/) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Multiple Endpoint Disruptions](https://status.cohere.com/incidents/01M1ET335FBT8KKCYN3NAEVR04) | `22710b26c63c` |
 | [DigitalOcean](https://status.digitalocean.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [AMS3 Network Connectivity](https://stspg.io/yzqznjf8kv5b) | `e344cff3f9e8` |
 | [Discord](https://discordstatus.com) | `saas` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Issues detected](https://stspg.io/c6b1zz4k64tl) | `c2f7b410e4d1` |
@@ -45,11 +44,12 @@ Auto-updated daily snapshot monitoring **39 official Atlassian Statuspage v2 JSO
 | [Fly.io](https://status.flyio.net/) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [API service disruption](https://status.flyio.net/incidents/01M97EV7WDERQWBQFRSKZHXV73) | `3649ac5fb73c` |
 | [Groq](https://groqstatus.com/) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Model Performance or Availability Issue](https://groqstatus.com/incidents/01M4RNBH8R850TCY7FTW0VBJ1T) | `07910c8025e4` |
 | [LaunchDarkly](https://status.launchdarkly.com) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Flag updates delayed for some customers in Sout…](https://stspg.io/p06vscjlvc95) | `efd7a0b03777` |
+| [Mistral AI](https://status.mistral.ai) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Vibe Work & Vibe Code Experiencing Service Degr…](https://status.mistral.ai/incidents/75c1fa86-4ae2-41f6-9f69-8b4e3a5520fd) | `a43da8555a9f` |
 | [Netlify](https://www.netlifystatus.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Some Agent Runner changes not pushing to Netlif…](https://stspg.io/849dwrdljcb8) | `30fd4bec6c24` |
 | [npm](https://status.npmjs.org) | `devtools` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Delays in package publish with provenance](https://stspg.io/f171ft06yffh) | `0e48c18f684d` |
+| [Perplexity](https://status.perplexity.com/) | `ai_api` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Third-party Computer connectors unavailable](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE) | `123b664a5106` |
 | [PlanetScale](https://www.planetscalestatus.com/) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Database connectivity in Azure](https://www.planetscalestatus.com/incidents/01M7KQ16MWARKJPGZPKRC3YF3S) | `8d8951d3ed07` |
 | [Shopify](https://www.shopifystatus.com) | `ecommerce` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [Shop Pay unavailable](https://stspg.io/1nx1vcvd553l) | `1826a065961a` |
-| [Snowflake](https://status.snowflake.com) | `cloud_infra` | **NONE** | `USE_PRIMARY` | `100` | `0` | `0` | [INC20000401](https://stspg.io/zwsswrpn2m61) | `a9af0136fead` |
 
 ---
 
